@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stick figure says hello</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, #1a1a2e 0%, #16213e 45%, #0f3460 100%);
+      color: #e8e8e8;
+    }
+    h1 {
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      opacity: 0.9;
+    }
+    .stage {
+      position: relative;
+      width: min(90vw, 420px);
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 8%;
+    }
+    svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+    .stick {
+      stroke: #f4d03f;
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    .head {
+      fill: #f4d03f;
+      stroke: #f4d03f;
+      stroke-width: 3;
+    }
+    .bubble {
+      position: absolute;
+      top: 6%;
+      right: 8%;
+      background: #fff;
+      color: #1a1a2e;
+      padding: 0.65rem 1rem 0.75rem;
+      border-radius: 1rem;
+      font-size: 1.35rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+    .bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -12px;
+      left: 28px;
+      border: 12px solid transparent;
+      border-top-color: #fff;
+    }
+    .hint {
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+      opacity: 0.55;
+    }
+  </style>
+</head>
+<body>
+  <h1>Quick demo</h1>
+  <div class="stage">
+    <div class="bubble" aria-hidden="true">Hello!</div>
+    <svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg" aria-label="Stick figure waving">
+      <title>Stick figure waving hello</title>
+      <!-- Ground -->
+      <line class="stick" x1="80" y1="400" x2="320" y2="400" opacity="0.35" stroke-width="4" />
+      <!-- Legs -->
+      <line class="stick" x1="200" y1="280" x2="165" y2="395" />
+      <line class="stick" x1="200" y1="280" x2="235" y2="395" />
+      <!-- Body -->
+      <line class="stick" x1="200" y1="280" x2="200" y2="130" />
+      <!-- Left arm (relaxed) -->
+      <line class="stick" x1="200" y1="178" x2="130" y2="230" />
+      <!-- Right arm — waving -->
+      <g>
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          dur="0.9s"
+          repeatCount="indefinite"
+          calcMode="spline"
+          keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
+          keyTimes="0;0.5;1"
+          values="-10 200 178; 32 200 178; -10 200 178" />
+        <line class="stick" x1="200" y1="178" x2="268" y2="155" />
+        <circle class="head" cx="275" cy="152" r="8" />
+      </g>
+      <!-- Head -->
+      <circle class="head" cx="200" cy="95" r="38" />
+      <!-- Face -->
+      <circle cx="188" cy="90" r="5" fill="#1a1a2e" stroke="none" />
+      <circle cx="212" cy="90" r="5" fill="#1a1a2e" stroke="none" />
+      <path d="M 185 108 Q 200 118 215 108" fill="none" stroke="#1a1a2e" stroke-width="3" stroke-linecap="round" />
+    </svg>
+  </div>
+  <p class="hint">Open this file in a browser, or run <code style="background: rgba(255,255,255,0.1); padding: 0.15em 0.4em; border-radius: 4px;">npx serve .</code> from the repo folder.</p>
+</body>
+</html>
